@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>lp-p2p</title>
+  <link rel="icon" href="data:,">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">lp-p2p</span>
+    <span class="right">
+      <span id="num">01</span>
+      <button id="theme" aria-label="Thème"><i></i></button>
+    </span>
+  </header>
+
+  <main>
+    <!-- 01 : déposer des fichiers, ou saisir un code -->
+    <section id="pick" hidden>
+      <label id="drop" class="square big act" data-label="+" tabindex="0" role="button" aria-label="+">
+        <input type="file" id="file" multiple hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+      </label>
+      <form id="codeform">
+        <input id="code" aria-label="Code" placeholder="code" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="go" aria-label="OK"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </section>
+
+    <!-- 02 : partage en cours (expéditeur) -->
+    <section id="share" hidden>
+      <div id="words" class="words"></div>
+      <div class="rule"></div>
+      <div class="cols">
+        <div class="stack">
+          <button id="copy" class="link">
+            <span id="link"></span>
+            <svg id="copy-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V4h11"/></svg>
+          </button>
+          <button id="stop" class="danger act"></button>
+        </div>
+        <div id="peers" class="lines">
+          <div class="line"><span id="s-count"></span><span id="s-size"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- attente de l'expéditeur (destinataire) -->
+    <section id="wait" hidden>
+      <div class="square big pulse" data-label="…"></div>
+    </section>
+
+    <!-- 03 : fichiers proposés (destinataire) -->
+    <section id="receive" hidden>
+      <p id="r-size" class="huge"></p>
+      <div class="cols">
+        <div class="stack">
+          <button id="accept" class="square act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg></button>
+        </div>
+        <div id="r-files" class="lines"></div>
+      </div>
+    </section>
+
+    <!-- 04 : transfert (destinataire) -->
+    <section id="transfer" hidden>
+      <p class="giant"><span id="pct">0</span><span class="unit">%</span></p>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="between"><span id="t-count"></span><span id="t-speed"></span></div>
+    </section>
+
+    <!-- 05 : terminé -->
+    <section id="done" hidden>
+      <div class="square big" data-label="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <div class="lines narrow"><div class="line"><span id="d-count"></span><span id="d-size"></span></div></div>
+    </section>
+
+    <!-- partage fermé -->
+    <section id="closed" hidden>
+      <p id="closed-t" class="huge"></p>
+    </section>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
