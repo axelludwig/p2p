@@ -10,6 +10,7 @@ const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 
 const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || undefined; // ex. 127.0.0.1 derrière un proxy ; sans valeur : toutes les interfaces
 const TRUST_PROXY = process.env.TRUST_PROXY === '1'; // derrière un proxy : lire X-Forwarded-For
 const PUB = path.join(__dirname, 'public');
 const GRACE = 10 * 60 * 1000;      // délai laissé à un expéditeur déconnecté pour revenir
@@ -190,4 +191,4 @@ setInterval(() => {
   for (const [ip, f] of fails) if (f.until < Date.now()) fails.delete(ip);
 }, 30000);
 
-server.listen(PORT, () => console.log(`lp-p2p sur http://localhost:${PORT}`));
+server.listen(PORT, HOST, () => console.log(`lp-p2p sur http://${HOST || 'localhost'}:${PORT}`));
