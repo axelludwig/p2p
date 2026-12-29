@@ -61,7 +61,7 @@ $('#accept').setAttribute('aria-label', t.receive);
 $('#closed-t').textContent = t.closed;
 
 $('#theme').onclick = () => {
-  const next = document.documentElement.dataset.theme === 'amber' ? 'swiss' : 'amber';
+  const next = document.documentElement.dataset.theme === 'night' ? 'day' : 'night';
   document.documentElement.dataset.theme = next;
   localStorage.setItem('theme', next);
 };
